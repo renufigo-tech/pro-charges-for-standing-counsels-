@@ -1,0 +1,5 @@
+{
+  "name": "standing-counsel-fee-calculator",
+  "private": true,
+  "scripts": { "test": "node --test test/calc.test.js", "build": "node build.js" }
+}
