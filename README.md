@@ -1,5 +1,9 @@
 # Standing Counsel Fee Calculator
 
+**Current app: `counsel-fees.html`** (open it in Chrome or Edge). It covers the fee rules, case and retainer bills, the approval papers (computation sheet, order sheet, deduction letter on the bilingual letterhead) and the register. See `GUIDE.md` for how to use it and how each rule is read. It was chosen through an arena run: 4 independently built versions attacked each other, defended and were judged against Instruction 7/2016.
+
+The earlier, simpler version is kept below in `src/` and `dist/`.
+
 A single-page tool for the CIT (Judicial) office to check Standing Counsels' professional fee bills
 against **CBDT Instruction No. 7/2016 dated 07.09.2016, Annexure II** (schedule of fees) and the
 Proforma 'X' bill format.

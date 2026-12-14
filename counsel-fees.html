@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Standing Counsel Fee Bills - CIT (Judicial), Chennai</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#1d2433;background:#f4f5f7}
+ header{background:#fff;border-bottom:1px solid #ccd;padding:8px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+ header b{margin-right:14px} nav button{border:0;background:none;padding:7px 11px;cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+ nav button.on{border-color:#1f4e8c;color:#1f4e8c;font-weight:600}
+ main{max-width:1250px;margin:0 auto;padding:14px} .tab{display:none} .tab.on{display:block}
+ .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+ fieldset{background:#fff;border:1px solid #ccd;border-radius:6px;margin:0 0 12px;padding:8px 12px}
+ legend{font-weight:600} label{display:block;margin:3px 0} .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ input,select,textarea{font:inherit;padding:3px 5px;border:1px solid #bbc;border-radius:4px;width:100%}
+ input[type=checkbox]{width:auto} input.n{width:90px;text-align:right}
+ table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid #dde;padding:3px 5px;text-align:left;vertical-align:top}
+ .r{text-align:right;white-space:nowrap} .neg{color:#a23b2a} .tot td{font-weight:700;border-top:2px solid #333}
+ .sub td{background:#eef1f6;font-weight:600} .ref{color:#667;font-size:12px} .hint{color:#667;font-size:12.5px;margin:4px 0}
+ .btn{background:#1f4e8c;color:#fff;border:0;border-radius:5px;padding:7px 13px;cursor:pointer;font:inherit;margin:3px 4px 3px 0}
+ .btn.alt{background:#fff;color:#1f4e8c;border:1px solid #1f4e8c} .flag{color:#fff;background:#a23b2a;border-radius:9px;padding:0 7px;font-size:12px}
+ .warn{background:#c77b00} .ok{background:#2f6b3a} .out{font-size:12.5px;background:#fff;border:1px solid #ccd;border-radius:6px;padding:10px;position:sticky;top:8px;max-height:96vh;overflow:auto}
+ #paperBox{display:none;position:fixed;inset:0;background:#888;overflow:auto;z-index:9} #paperBox.on{display:block}
+ #paperBar{position:sticky;top:0;background:#333;padding:6px;text-align:center}
+ .page{background:#fff;width:210mm;min-height:290mm;margin:10px auto;padding:16mm 16mm;font:13.5px/1.5 "Times New Roman",serif;color:#000}
+ .page table td,.page table th{border:1px solid #000;padding:2px 5px} .lh{text-align:center;line-height:1.3;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:8px}
+ .sig{margin-top:38px;text-align:right} .chain td{border:0!important;padding:28px 8px 0!important;vertical-align:bottom}
+ @media print{ body{background:#fff} header,main,#paperBar{display:none!important} #paperBox{display:block;position:static;background:#fff}
+  .page{margin:0;padding:0;width:auto;min-height:0;page-break-after:always} @page{size:A4;margin:15mm} }
+</style>
+</head>
+<body>
+<header><b>Standing Counsel Fee Bills (Instruction 7/2016)</b>
+<nav><button data-t="case" class="on">Case bill</button><button data-t="ret">Retainer bill</button><button data-t="reg">Register</button><button data-t="set">Fee rules &amp; office</button></nav></header>
+<main>
+<!-- ============ CASE BILL ============ -->
+<section class="tab on" id="t-case"><div class="grid"><form id="fc" autocomplete="off">
+<fieldset><legend>Bill (Proforma 'X')</legend><div class="two">
+ <label>Senior Standing Counsel<input name="sr"></label><label>Junior Standing Counsel<input name="jr"></label>
+ <label>Junior's role (Annex II, note below Para 3)<select name="role"><option value="none">No junior in this bill</option><option value="assist">Junior assisted Senior (1/3rd)</option><option value="independent">Junior argued independently (full fee)</option></select></label>
+ <label>Forum heard<input name="forum" value="High Court of Madras"></label>
+ <label>Where is the appearance fee claimed?<select name="ftype"><option value="hc">High Court: Part B rows 1-3 (Para 1)</option><option value="p7">Other Court / ITAT / statutory body: row 16 (Para 7(a)/(b), at Para 1 rates)</option></select></label>
+ <label>Benches heard so far in this case (Para 11.6; first-hearing fees once per Bench)<input type="number" min="1" name="benches" value="1"></label>
+ <label>1. CIT charge<input name="charge"></label><label>2. Case title<input name="title"></label>
+ <label>3. Asst. Year<input name="ay"></label><label>4. ITA / TCA / WP No.<input name="caseNo"></label>
+ <label>Nature of case<select name="nature"><option value="main">Main / independent case</option><option value="connected">Connected case (not the main case) - Para 2.2, 9.1</option><option value="covered">Covered case - Para 9.2</option></select></label>
+ <label>Main case No. (batch, for connected cases)<input name="mainCase"></label>
+ <label>Bill dated<input type="date" name="billDate"></label><label>Bill received on<input type="date" name="received"></label>
+ <label>Office file C.No.<input name="cno"></label><label>Date of scrutiny / papers<input type="date" name="scrDate"></label>
+</div>
+<label><input type="checkbox" name="uncontested"> Uncontested: withdrawn, dismissed in limine or decided ex parte (Para 10)</label>
+<p class="hint">Covered case: do not choose "covered" if the counsel argued it was not covered and the judgment records that argument (Para 9.2).</p>
+</fieldset>
+<fieldset><legend>Work done and amounts claimed, row by row as in Proforma 'X'</legend>
+<table id="rows"></table>
+<p class="hint">Enter only substantial and effective hearings (one or both parties heard). Mentioned and adjourned, directions only or judgment only is not effective. Separate hearings before each Bench are counted separately (Para 11.6). No fee for an adjournment notified in advance or sought by the counsel (Para 11.3). Leave all claim boxes blank to see the admissible amount alone.</p>
+</fieldset>
+<fieldset><legend>Certified copy of judgment (Para 11.7, Proforma rows 6-12)</legend><div class="two">
+ <label>6. Date of judgment<input type="date" name="c.judg"></label><label>7. Certified copy applied on<input type="date" name="c.applied"></label>
+ <label>9. Judgment ready for delivery<input type="date" name="c.ready"></label><label>10. Ordinary copy given to CIT on<input type="date" name="c.ordinary"></label>
+ <label>11. Certified copy given to CIT on<input type="date" name="c.given"></label><span></span></div>
+ <label><input type="checkbox" name="c.intimated"> Counsel intimated conclusion of hearing with particulars of appeal and sent the receipt of the copy application (proviso to 11.7.2)</label>
+ <label><input type="checkbox" name="c.outstation"> Jurisdictional CIT is in a different city from the Bench (5 working days)</label>
+</fieldset>
+<fieldset><legend>Rows 15-17: expenses, out of headquarters, special work</legend>
+<table><tr><th></th><th>Senior</th><th>Junior</th></tr>
+<tr><td>Out-of-pocket expenses as per account (Para 6)</td><td><input class="n" type="number" name="p6.sr.exp"></td><td><input class="n" type="number" name="p6.jr.exp"></td></tr>
+<tr><td>Less: advance already paid by CCIT (Para 6)</td><td><input class="n" type="number" name="p6.sr.adv"></td><td><input class="n" type="number" name="p6.jr.adv"></td></tr>
+<tr><td>Days away from headquarters (Para 7(b))</td><td><input class="n" type="number" name="p7.sr.days"></td><td><input class="n" type="number" name="p7.jr.days"></td></tr>
+<tr><td>Air (economy) / AC first class fare, actuals (7(c))</td><td><input class="n" type="number" name="p7.sr.fare"></td><td><input class="n" type="number" name="p7.jr.fare"></td></tr>
+<tr><td>Road mileage to/from station, at officer rates (7(c))</td><td><input class="n" type="number" name="p7.sr.road"></td><td><input class="n" type="number" name="p7.jr.road"></td></tr>
+<tr><td>Outstation visits (Rs. 900 local conveyance each, 7(c))</td><td><input class="n" type="number" name="p7.sr.trips"></td><td><input class="n" type="number" name="p7.jr.trips"></td></tr>
+<tr><td>Hotel: days of stay (7(c))</td><td><input class="n" type="number" name="p7.sr.hdays"></td><td><input class="n" type="number" name="p7.jr.hdays"></td></tr>
+<tr><td>Hotel: actual amount (7(c))</td><td><input class="n" type="number" name="p7.sr.hamt"></td><td><input class="n" type="number" name="p7.jr.hamt"></td></tr>
+<tr><td>Special duty days entrusted by CCIT (Para 8)</td><td><input class="n" type="number" name="p8.sr.days"></td><td><input class="n" type="number" name="p8.jr.days"></td></tr>
+<tr><td>Fee per day fixed by CCIT (Para 8)</td><td><input class="n" type="number" name="p8.sr.rate"></td><td><input class="n" type="number" name="p8.jr.rate"></td></tr>
+<tr><td>Para 10 restored case: 1/3rd fee paid earlier when uncontested</td><td><input class="n" type="number" name="p10b.sr"></td><td><input class="n" type="number" name="p10b.jr"></td></tr>
+</table>
+<p class="hint">Para 7(b): count the day of departure only if the counsel left during or before Court hours, and the day of arrival only if he arrived after Court hours.</p>
+</fieldset>
+<fieldset><legend>Earlier bills in this case (per-case limits)</legend>
+<button type="button" class="btn alt" id="fillEarlier">Fill from register</button><span class="hint" id="fillMsg"></span>
+<table><tr><td>Admission-stage first hearings already paid (Para 1.1)</td><td><input class="n" type="number" name="e.a1"></td></tr>
+<tr><td>First hearings after admission already paid (Para 1.3)</td><td><input class="n" type="number" name="e.r1"></td></tr>
+<tr><td>Non-effective hearings already paid (max 3, Para 1.4.1)</td><td><input class="n" type="number" name="e.ne"></td></tr>
+<tr><td>Conference fee already paid, Rs. (max Rs. 3,600 per case, Para 3)</td><td><input class="n" type="number" name="e.conf"></td></tr>
+<tr><td>CMP fee already paid (once per case, Para 1.6)</td><td><input class="n" type="number" name="e.cmp"></td></tr>
+<tr><td>Rs. 1,000 already paid under Para 9 for this case</td><td><input type="checkbox" name="e.p9"></td></tr>
+<tr><td>Clerkage already paid in this case / batch (max Rs. 8,000, Para 5)</td><td><input class="n" type="number" name="e.clerk"></td></tr></table>
+</fieldset>
+<fieldset><legend>Other deduction by office (Proforma: "Others (specify)")</legend><div class="two">
+ <label>Senior (Rs.)<input type="number" name="od.sr"></label><label>Junior (Rs.)<input type="number" name="od.jr"></label></div>
+ <label>Reason, with para (e.g. "No legal work required, Para 11.2")<input name="od.why"></label>
+ <label>Remarks for the order sheet<textarea name="remarks" rows="2"></textarea></label>
+</fieldset>
+</form>
+<div class="out"><div id="outC"></div>
+<button class="btn" id="saveC">Save to register</button><button class="btn" id="papersC">Approval papers</button><button class="btn alt" id="newC">New bill</button></div></div></section>
+
+<!-- ============ RETAINER ============ -->
+<section class="tab" id="t-ret"><div class="grid"><form id="fr" autocomplete="off"><fieldset><legend>Monthly retainer bill (Para 4, 12.2)</legend><div class="two">
+ <label>Name of counsel<input name="name"></label>
+ <label>Category<select name="cat"><option value="sr">Senior Standing Counsel</option><option value="jr">Junior Standing Counsel</option></select></label>
+ <label>Month of retainership<input type="month" name="month"></label>
+ <label>Station<select name="station"><option value="other">Other stations (Chennai)</option><option value="metro">Delhi / Mumbai</option></select></label>
+ <label>Days on the panel, only if less than the full month<input type="number" name="days"></label><label>Amount claimed<input type="number" name="claimed"></label>
+ <label>Bill dated<input type="date" name="billDate"></label><label>Bill received on<input type="date" name="received"></label>
+ <label>Office file C.No.<input name="cno"></label><label>Date of scrutiny / papers<input type="date" name="scrDate"></label></div>
+ <label>Remarks for the order sheet<textarea name="remarks" rows="2"></textarea></label>
+ <p class="hint">No separate establishment, telephone or other charges are payable with the retainer (Para 4).</p></fieldset></form>
+<div class="out"><div id="outR"></div><button class="btn" id="saveR">Save to register</button><button class="btn" id="papersR">Approval papers</button><button class="btn alt" id="newR">New bill</button></div></div></section>
+
+<!-- ============ REGISTER ============ -->
+<section class="tab" id="t-reg">
+ <label style="max-width:320px">Counsel <select id="regWho"></select></label>
+ <button class="btn alt" id="regPrint">Print register</button><button class="btn alt" id="backup">Download backup</button>
+ <label class="btn alt" style="display:inline-block;width:auto">Restore backup<input type="file" id="restore" accept=".json" hidden></label>
+ <p class="hint">Para 12.4: a bill must be scrutinised within 30 days of receipt, and any deduction told to the counsel within a week of scrutiny. Enter the date the deduction letter is sent (flagged if later than a week after scrutiny), "Passed on" when the competent authority approves, and "Paid on" when payment is made. Tick "Returned" for a bill sent back unpassed, so it does not use up per-case limits.</p>
+ <div id="regList"></div></section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="tab" id="t-set"><div class="grid"><div>
+ <fieldset><legend>Fee rules (Annexure II to Instruction 7/2016)</legend>
+ <p class="hint">Check once against the Instruction. Change a value only if the Board revises it. A saved bill keeps the rates it was computed with.</p>
+ <table id="rateTbl"></table></fieldset></div><div>
+ <fieldset><legend>Court holidays (not working days for Para 11.7)</legend>
+ <p class="hint">One date per line, YYYY-MM-DD. Sundays are always excluded; Saturdays per the setting on the left.</p><textarea id="hol" rows="8"></textarea></fieldset>
+ <fieldset><legend>Office letterhead and signatories</legend>
+ <label>Letterhead (one line each)<textarea id="lh" rows="8"></textarea></label>
+ <label>Approval chain on the order sheet (one per line, lowest first)<textarea id="chain" rows="4"></textarea></label>
+ <label>Letter to counsel signed by (name)<input id="sigName"></label>
+ <label>Designation (Hindi / English, one per line)<textarea id="sigDesig" rows="3"></textarea></label></fieldset>
+ <button class="btn" id="saveSet">Save</button><button class="btn alt" id="resetSet">Restore Instruction 7/2016 rates</button></div></div></section>
+</main>
+<div id="paperBox"><div id="paperBar"><button class="btn" onclick="window.print()">Print</button><button class="btn alt" id="closePaper">Close</button> <span style="color:#fff">You can click into the papers and edit the wording before printing.</span></div><div id="paper" contenteditable="true"></div></div>
+
+<script id="calc">
+/* ===== Fee rules engine: CBDT Instruction No. 7/2016, Annexure II ===== */
+var RULES = [ // [key, default, label, para]
+ ['r11',3000,'First substantial and effective hearing, admission stage','1.1'],
+ ['r11Max',1,'First-hearing fees (Paras 1.1 and 1.3): times payable per case, per Bench (Para 11.6)','1.1, 1.3, 11.6'],
+ ['r12',1500,'Each subsequent effective hearing up to admission','1.2'],
+ ['r13',6600,'First effective hearing after completion of pleadings','1.3'],
+ ['r14',2400,'Each later effective hearing','1.4'],
+ ['r141',500,'Non-effective hearing','1.4.1'],
+ ['r141Max',3,'Non-effective hearings: maximum number per case','1.4.1'],
+ ['r15',3000,'Certificate of fitness u/s 261, each application','1.5'],
+ ['r16',2400,'Civil miscellaneous application, per case','1.6'],
+ ['r16Max',1,'CMP fee: times payable per case','1.6'],
+ ['r21',6600,'Drafting appeal memo / writ / counter (original work)','2.1'],
+ ['r22',3600,'Drafting rejoinder / written submission / answer','2.2'],
+ ['connFrac',1/6,'Connected case drafting: fraction of drafting fee','2.2'],
+ ['conn21',0,'Apply the 1/6th connected-case rule to Para 2.1 drafting too (1 = yes, 0 = no; the text puts it in Para 2.2 only)','2.2'],
+ ['r23',3600,'Written opinion, per case','2.3'],
+ ['r3',1200,'Conference with AO or above, each','3'],
+ ['r3Max',3600,'Conference fees: maximum per case','3'],
+ ['jrFrac',1/3,'Junior assisting Senior: fraction of each item (Paras 1-3)','3 (note)'],
+ ['retSrM',20000,'Retainer, Senior, Delhi / Mumbai (per month)','4'],
+ ['retSrO',15000,'Retainer, Senior, other stations incl. Chennai (per month)','4'],
+ ['retJrM',10000,'Retainer, Junior, Delhi / Mumbai (per month)','4'],
+ ['retJrO',7500,'Retainer, Junior, other stations incl. Chennai (per month)','4'],
+ ['clerkPct',10,'Clerkage: percent of appearance and drafting fees','5'],
+ ['clerkMax',8000,'Clerkage: maximum per case or batch','5'],
+ ['r7b',5100,'Out of headquarters: daily fee','7(b)'],
+ ['r7conv',900,'Out of headquarters: lump sum local conveyance','7(c)'],
+ ['hotelSr',5000,'Hotel: maximum per day, Senior','7(c)'],
+ ['hotelJr',3000,'Hotel: maximum per day, Junior','7(c)'],
+ ['r8Max',2000,'Special circumstances: maximum per day','8'],
+ ['r9',1000,'Connected / covered case: appearance fee per case','9'],
+ ['r10Frac',1/3,'Uncontested case: fraction of appearance fee','10'],
+ ['latePct',20,'Late certified copy: percent of appearance fee deducted','11.7'],
+ ['ccApply',2,'Working days to apply for certified copy','11.7.1'],
+ ['ccGive',3,'Working days to hand certified copy to CIT','11.7.2'],
+ ['ccGiveOut',5,'Same, CIT in another city','11.7.2'],
+ ['scrDays',30,'Days allowed for scrutiny of a bill','12.4'],
+ ['satOff',1,'Saturday is not a working day (1 = yes, 0 = no)','11.7']
+];
+var DEFAULTS = {}; RULES.forEach(function(r){ DEFAULTS[r[0]] = r[1]; });
+
+function num(v){ v = Number(v); return isFinite(v) ? v : 0; }
+function pos(v){ return Math.max(0, num(v)); }
+function day(s){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? Date.UTC(+m[1], m[2]-1, +m[3]) : null; }
+/* Working days after `from` up to and including `to` (the `from` date itself is excluded). */
+function workingDays(from, to, R, hol){
+  var a = day(from), b = day(to); if (a === null || b === null) return null;
+  var h = {}; (hol || []).forEach(function(x){ h[x] = 1; }); var c = 0;
+  for (var t = a + 864e5; t <= b; t += 864e5){
+    var d = new Date(t), w = d.getUTCDay();
+    if (w === 0 || (w === 6 && R.satOff) || h[d.toISOString().slice(0,10)]) continue; c++;
+  }
+  return c;
+}
+
+/* f = form data of a case bill; returns lines grouped by Proforma row with claimed / admissible / passed. */
+function calcCase(f, rates, hol){
+  var R = Object.assign({}, DEFAULTS, rates || {});
+  var role = f.role || 'none', S = role === 'independent' ? 0 : 1, J = role === 'assist' ? R.jrFrac : role === 'independent' ? 1 : 0;
+  var d = f.d || {}, h = f.h || {}, e = f.e || {}, c = f.c || {}, notes = [], lines = [];
+  var conn = f.nature === 'connected', cov = f.nature === 'covered';
+  function sp(base){ return { sr: Math.round(base * S), jr: Math.round(base * J) }; }
+  function diff(a, b){ return { sr: a.sr - b.sr, jr: a.jr - b.jr }; }
+  function add(grp, label, para, adm){ lines.push({ grp: grp, label: label, para: para, adm: adm }); return adm; }
+
+  // ---- Part A: drafting (Para 2) ----
+  var f21 = conn && R.conn21 ? R.connFrac : 1, f22 = conn ? R.connFrac : 1;
+  var p21 = 'Para 2.1' + (f21 < 1 ? ' r/w 2.2 (connected case, 1/6th)' : ''), p22 = 'Para 2.2' + (f22 < 1 ? ' (connected case, 1/6th)' : '');
+  [['A1','Appeal memo u/s 260A',R.r21*f21,p21],['A2','Writ petition',R.r21*f21,p21],['A3','Counter affidavit / other original pleading',R.r21*f21,p21],
+   ['A4','Rejoinder / written submission / pleading in answer',R.r22*f22,p22],['A5','Written opinion',R.r23,'Para 2.3']].forEach(function(x){
+    var k = 'a' + x[0].slice(1), cnt = pos(d[k]); if (cnt) add(x[0], x[1] + ' (' + cnt + ' x Rs. ' + Math.round(x[2]) + ')', x[3], sp(cnt * x[2]));
+  });
+
+  // ---- Part B rows 1-3: hearing fees (Para 1.1-1.4.1), then Para 9 and Para 10 ----
+  var neLeft = Math.max(0, R.r141Max - pos(e.ne)), ne = Math.min(pos(h.ne), neLeft);
+  if (pos(h.ne) > ne) notes.push('Non-effective hearings limited to ' + ne + ' (claimed ' + pos(h.ne) + '; ' + pos(e.ne) + ' already paid; maximum ' + R.r141Max + ' per case) - Para 1.4.1.');
+  var firstMax = Math.max(1, pos(f.benches) || 1) * R.r11Max;
+  function first(k, para){ var x = Math.min(pos(h[k]), Math.max(0, firstMax - pos(e[k])));
+    if (pos(h[k]) > x) notes.push('First-hearing fee under Para ' + para + ' limited to ' + x + ' (entered ' + pos(h[k]) + '; ' + pos(e[k]) + ' already paid; payable ' + R.r11Max + ' time(s) per Bench, ' + (pos(f.benches) || 1) + ' Bench(es) - Para ' + para + ', 11.6). Enter any other hearing as a later hearing.');
+    return x; }
+  var a1 = first('a1', '1.1'), r1 = first('r1', '1.3');
+  var hb = [a1 * R.r11 + pos(h.a2) * R.r12, r1 * R.r13, pos(h.r2) * R.r14 + ne * R.r141];
+  var hs = hb.map(sp), gross = hb[0] + hb[1] + hb[2];
+  if (hb[0]) add('H', 'Row 1: admission stage (' + a1 + ' first, ' + pos(h.a2) + ' subsequent)', 'Para 1.1, 1.2', hs[0]);
+  if (hb[1]) add('H', 'Row 2: first effective hearing after admission (' + r1 + ')', 'Para 1.3', hs[1]);
+  if (hb[2]) add('H', 'Row 3: later hearings (' + pos(h.r2) + ' effective, ' + ne + ' non-effective)', 'Para 1.4, 1.4.1', hs[2]);
+  var cur = { sr: hs[0].sr + hs[1].sr + hs[2].sr, jr: hs[0].jr + hs[1].jr + hs[2].jr }, base = gross;
+  var p9 = false;
+  if ((conn || cov) && gross > 0){
+    base = e.p9 ? 0 : R.r9; p9 = !e.p9;
+    var nx = sp(base);
+    add('H', (conn ? 'Connected case' : 'Covered case') + ': Rs. ' + R.r9 + ' in lieu of hearing fees' + (e.p9 ? ' (already paid in an earlier bill)' : ''), conn ? 'Para 9.1' : 'Para 9.2', diff(nx, cur));
+    cur = nx;
+  }
+  if (f.uncontested && base > 0){
+    var u = sp(base * R.r10Frac);
+    add('H', 'Uncontested case: only 1/3rd of appearance fee', 'Para 10', diff(u, cur)); cur = u;
+  }
+  var bal = f.p10b || {}, balAmt = { sr: Math.round(pos(bal.sr) * (1 - R.r10Frac) / R.r10Frac), jr: Math.round(pos(bal.jr) * (1 - R.r10Frac) / R.r10Frac) };
+  if (!f.uncontested && (balAmt.sr || balAmt.jr)) add('H', 'Restored and decided in contest: balance 2/3rd of fee', 'Para 10', balAmt);
+  var hear = cur; // (1)+(2)+(3) after Para 9 and 10, before Para 11.7
+
+  // ---- rows 4, 5 ----
+  if (pos(h.cof)) add('B4', 'Certificate of fitness u/s 261 (' + pos(h.cof) + ')', 'Para 1.5', sp(pos(h.cof) * R.r15));
+  var cmp = Math.min(pos(h.cmp), Math.max(0, R.r16Max - pos(e.cmp)));
+  if (pos(h.cmp) > cmp) notes.push('CMP fee is payable ' + R.r16Max + ' time(s) per case - Para 1.6.');
+  if (cmp) add('B5', 'Civil miscellaneous application', 'Para 1.6', sp(cmp * R.r16));
+
+  // ---- rows 8 and 12: late certified copy (Para 11.7) ----
+  var pct = R.latePct / 100, ded = { sr: -Math.round(hear.sr * pct), jr: -Math.round(hear.jr * pct) };
+  var wd1 = workingDays(c.judg, c.applied, R, hol), late1 = wd1 !== null && wd1 > R.ccApply;
+  if (c.judg && !c.applied) notes.push('Date of applying for certified copy not entered: Para 11.7.1 not checked.');
+  if (wd1 !== null) notes.push('Certified copy applied ' + wd1 + ' working day(s) after judgment (limit ' + R.ccApply + ').');
+  if (late1 && (hear.sr || hear.jr)) add('B8', 'Certified copy applied after ' + R.ccApply + ' working days (' + wd1 + '): 20% of appearance fee (rows (1)+(2)+(3))', 'Para 11.7.1', ded);
+  var lim = c.outstation ? R.ccGiveOut : R.ccGive, wd2 = workingDays(c.ready, c.given, R, hol), late2 = wd2 !== null && wd2 > lim;
+  if (c.ready && !c.given) notes.push('Date of giving certified copy to CIT not entered: Para 11.7.2 not checked.');
+  if (wd2 !== null) notes.push('Certified copy given to CIT ' + wd2 + ' working day(s) after it was ready (limit ' + lim + ').');
+  if (late2){
+    var proviso = c.intimated && c.ordinary && c.ready && c.ordinary < c.ready && wd1 !== null && !late1;
+    if (proviso) { notes.push('Para 11.7.2 deduction not made: proviso satisfied (conclusion intimated, ordinary copy given before the ready date, copy applied for in time).'); late2 = false; }
+    else if (hear.sr || hear.jr) add('B12', 'Certified copy given to CIT after ' + lim + ' working days (' + wd2 + '): 20% of appearance fee (rows (1)+(2)+(3))', 'Para 11.7.2', ded);
+  }
+
+  // ---- row 13: conference (Para 3) ----
+  var conf = Math.min(pos(f.conf) * R.r3, Math.max(0, R.r3Max - pos(e.conf)));
+  if (pos(f.conf) * R.r3 > conf) notes.push('Conference fee limited to Rs. ' + R.r3Max + ' per case (Rs. ' + pos(e.conf) + ' paid earlier) - Para 3.');
+  if (conf) add('B13', 'Conference fees (' + pos(f.conf) + ')', 'Para 3', sp(conf));
+
+  // ---- row 14: clerkage (Para 5) on appearance + drafting fees, before Para 11.7 deductions ----
+  var feeG = { A1:1, A2:1, A3:1, A4:1, A5:1, H:1, B4:1, B5:1 }, cb = { sr: 0, jr: 0 };
+  lines.forEach(function(l){ if (feeG[l.grp]) { cb.sr += l.adm.sr; cb.jr += l.adm.jr; } });
+  var ck = { sr: Math.round(cb.sr * R.clerkPct / 100), jr: Math.round(cb.jr * R.clerkPct / 100) }, room = Math.max(0, R.clerkMax - pos(e.clerk));
+  if (ck.sr + ck.jr > room){
+    notes.push('Clerkage limited to Rs. ' + room + ' (maximum Rs. ' + R.clerkMax + ' per case / batch, Rs. ' + pos(e.clerk) + ' paid earlier) - Para 5.');
+    var t = ck.sr + ck.jr; ck.sr = Math.round(room * ck.sr / t); ck.jr = room - ck.sr;
+  }
+  if (ck.sr || ck.jr) add('B14', 'Clerkage @ ' + R.clerkPct + '% of drafting and appearance fees', 'Para 5', ck);
+
+  // ---- rows 15-17: per counsel, at full rates ----
+  function col(fn){ return { sr: fn('sr'), jr: fn('jr') }; }
+  var p6 = f.p6 || {}, p7 = f.p7 || {}, p8 = f.p8 || {};
+  var oop = col(function(k){ var x = p6[k] || {}; return Math.round(pos(x.exp) - pos(x.adv)); });
+  if (oop.sr || oop.jr) add('B15', 'Out-of-pocket expenses per account, less advance', 'Para 6', oop);
+  if (oop.sr < 0 || oop.jr < 0) notes.push('Advance exceeds expenses: the negative amount is to be recovered / adjusted - Para 6.');
+  function p7v(k, fn){ return fn(p7[k] || {}, k); }
+  var daily = col(function(k){ return p7v(k, function(x){ return pos(x.days) * R.r7b; }); });
+  if (daily.sr || daily.jr) add('B16', 'Out of headquarters: daily fee', 'Para 7(b)', daily);
+  var trav = col(function(k){ return p7v(k, function(x){ return Math.round(pos(x.fare) + pos(x.road)); }); });
+  if (trav.sr || trav.jr) add('B16', 'Travel: fare and road mileage (actuals)', 'Para 7(c)', trav);
+  var conv = col(function(k){ return p7v(k, function(x){ return pos(x.trips) * R.r7conv; }); });
+  if (conv.sr || conv.jr) add('B16', 'Local conveyance, lump sum', 'Para 7(c)', conv);
+  var hotel = col(function(k){ return p7v(k, function(x, kk){
+    var cap = pos(x.hdays) * (kk === 'sr' ? R.hotelSr : R.hotelJr), a = pos(x.hamt);
+    if (a > cap) notes.push('Hotel (' + (kk === 'sr' ? 'Senior' : 'Junior') + ') limited to Rs. ' + cap + ' for ' + pos(x.hdays) + ' day(s) - Para 7(c).');
+    return Math.round(Math.min(a, cap)); }); });
+  if (hotel.sr || hotel.jr) add('B16', 'Hotel stay (actuals, within daily ceiling)', 'Para 7(c)', hotel);
+  var spc = col(function(k){ var x = p8[k] || {}, r = Math.min(pos(x.rate), R.r8Max);
+    if (pos(x.rate) > R.r8Max) notes.push('Special-circumstance fee limited to Rs. ' + R.r8Max + ' per day - Para 8.');
+    return Math.round(pos(x.days) * r); });
+  if (spc.sr || spc.jr) add('B17', 'Specified duties entrusted by CCIT', 'Para 8', spc);
+
+  // ---- office deduction "Others (specify)" ----
+  var od = f.od || {};
+  if (pos(od.sr) || pos(od.jr)) add('OD', 'Other deduction: ' + (od.why || 'reason to be stated'), '', { sr: -Math.round(pos(od.sr)), jr: -Math.round(pos(od.jr)) });
+
+  // ---- Para 7(a)/(b): appearance before another Court / ITAT is claimed in Proforma row 16 at the Para 1 rates ----
+  var hg = f.ftype === 'p7' ? 'B16' : 'H';
+  if (hg === 'B16') lines.forEach(function(l){ if (l.grp === 'H'){ l.grp = 'B16'; l.para = 'Para 7 r/w ' + l.para; } });
+
+  // ---- claimed vs admissible vs passed, per Proforma row ----
+  var c16 = (f.claim || {}).B16 || {};
+  if (hg === 'H' && (num(c16.sr) || num(c16.jr)) && gross > 0) notes.push('Row 16 is claimed. If it is the fee for appearing before the ITAT / another Court (Para 7), choose "Other Court / ITAT: row 16" at the top, so that the hearing fee is compared with the row 16 claim.');
+  var cl = f.claim || {}, claimMap = { B1: hg, B2: hg, B3: hg }, neg = { B8: 1, B12: 1 };
+  var any = Object.keys(cl).some(function(k){ return cl[k] && (cl[k].sr !== '' && cl[k].sr != null || cl[k].jr !== '' && cl[k].jr != null); });
+  var G = {}, order = ['A1','A2','A3','A4','A5','H','B4','B5','B8','B12','B13','B14','B15','B16','B17','OD'];
+  order.forEach(function(g){ G[g] = { key: g, lines: [], adm: { sr: 0, jr: 0 }, claim: { sr: 0, jr: 0 } }; });
+  lines.forEach(function(l){ var g = G[l.grp]; g.lines.push(l); g.adm.sr += l.adm.sr; g.adm.jr += l.adm.jr; });
+  Object.keys(cl).forEach(function(k){ var g = G[claimMap[k] || k]; if (!g) return; var s = neg[k] ? -1 : 1;
+    g.claim.sr += s * Math.round(num(cl[k].sr)); g.claim.jr += s * Math.round(num(cl[k].jr)); });
+  var T = { claim: { sr: 0, jr: 0 }, adm: { sr: 0, jr: 0 }, pass: { sr: 0, jr: 0 }, dis: { sr: 0, jr: 0 } }, A = { sr: 0, jr: 0 };
+  var groups = order.map(function(k){ return G[k]; }).filter(function(g){ return g.lines.length || g.claim.sr || g.claim.jr; });
+  groups.forEach(function(g){
+    g.pass = {}; g.dis = {};
+    ['sr','jr'].forEach(function(k){
+      g.pass[k] = any ? Math.min(g.claim[k], g.adm[k]) : g.adm[k];
+      g.dis[k] = any ? g.claim[k] - g.pass[k] : 0;
+      if (any && g.claim[k] < g.adm[k] && g.adm[k] > 0) notes.push('Rs. ' + (g.adm[k] - g.claim[k]) + ' admissible in ' + rowName(g.key) + ' (' + (k === 'sr' ? 'Senior' : 'Junior') + ') was not claimed; only the amount claimed is passed.');
+      ['claim','adm','pass','dis'].forEach(function(t){ T[t][k] += g[t][k]; });
+      if (g.key[0] === 'A') A[k] += g.pass[k];
+    });
+  });
+  // What this bill uses up of the per-case limits: only what is actually passed (Paras 1.1, 1.3, 1.4.1, 1.6, 3, 5, 9).
+  function passed(k){ var g = G[k]; return g && g.pass ? g.pass.sr + g.pass.jr : 0; }
+  var hPaid = passed(hg) > 0;
+  var used = { a1: hPaid ? a1 : 0, r1: hPaid ? r1 : 0, ne: hPaid ? ne : 0, p9: hPaid && p9, conf: Math.min(conf, Math.max(0, passed('B13'))),
+               cmp: passed('B5') > 0 ? cmp : 0, clerk: Math.max(0, passed('B14')) };
+  return { groups: groups, notes: notes, T: T, partA: A, claimsEntered: any, used: used, R: R };
+}
+function rowName(g){ return { A1:'Part A row 1', A2:'Part A row 2', A3:'Part A row 3', A4:'Part A row 4', A5:'Part A row 5', H:'Part B rows 1-3', B4:'Part B row 4', B5:'Part B row 5',
+  B8:'Part B row 8', B12:'Part B row 12', B13:'Part B row 13', B14:'Part B row 14', B15:'Part B row 15', B16:'Part B row 16', B17:'Part B row 17', OD:'Office deduction' }[g]; }
+
+/* Monthly retainer (Para 4). */
+function calcRet(f, rates){
+  var R = Object.assign({}, DEFAULTS, rates || {}), m = f.station === 'metro';
+  var rate = f.cat === 'jr' ? (m ? R.retJrM : R.retJrO) : (m ? R.retSrM : R.retSrO), adm = rate, notes = [];
+  var dim = f.month ? new Date(Date.UTC(+f.month.slice(0,4), +f.month.slice(5,7), 0)).getUTCDate() : 0;
+  if (pos(f.days) && dim && pos(f.days) < dim){ adm = Math.round(rate * pos(f.days) / dim); notes.push('Proportionate: ' + pos(f.days) + ' of ' + dim + ' days.'); }
+  var any = f.claimed !== '' && f.claimed != null, claim = Math.round(num(f.claimed));
+  var pass = any ? Math.min(claim, adm) : adm;
+  return { rate: rate, adm: adm, claim: claim, pass: pass, dis: any ? claim - pass : 0, any: any, notes: notes, R: R };
+}
+
+/* Rupees in words, Indian system. */
+function words(n){
+  n = Math.round(Math.abs(n)); if (!n) return 'Zero';
+  var a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){ return x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : ''); }
+  function three(x){ return (x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : ''); }
+  var out = [], cr = Math.floor(n / 1e7), l = Math.floor(n / 1e5) % 100, th = Math.floor(n / 1e3) % 100, r = n % 1000;
+  if (cr) out.push(words(cr) + ' Crore'); if (l) out.push(two(l) + ' Lakh'); if (th) out.push(two(th) + ' Thousand'); if (r) out.push(three(r));
+  return out.join(' ');
+}
+if (typeof module !== 'undefined') module.exports = { calcCase: calcCase, calcRet: calcRet, workingDays: workingDays, words: words, DEFAULTS: DEFAULTS };
+</script>
+
+<script>
+/* ===== Screens ===== */
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var store = { get: function(k, d){ try { var v = localStorage.getItem('scf.' + k); return v ? JSON.parse(v) : d; } catch (x) { return d; } },
+              set: function(k, v){ localStorage.setItem('scf.' + k, JSON.stringify(v)); } };
+var LH = ['भारत सरकार GOVERNMENT OF INDIA','आयकर विभाग INCOME TAX DEPARTMENT','आयकर आयुक्त (न्यायिक) का कार्यालय','OFFICE OF THE COMMISSIONER OF INCOME TAX, (JUDICIAL)',
+ 'कमरा सं Room No.330, 3rd मंजिल Floor आयकर भवन Aayakar Bhawan,','महात्मा गांधी रोड M.G.Road, नुंग्मबाक्कम Nungambakkam चेन्नै Chennai – 34,',
+ 'टेलीफोन Tel.NO: (044)28338374/Extn.8070    ईमेल Email: Chennai.cit.judicial@incometax.gov.in'];
+var OFFICE_DEF = { lh: LH.join('\n'), chain: 'ITO (Judicial) / Inspector\nAddl. CIT (Judicial)\nCIT (Judicial)\nPr. CIT', sigName: '',
+  sigDesig: 'आयकर आयुक्त (न्यायिक),\nCommissioner of Income Tax (Judicial),\nचेन्नै Chennai.' };
+function office(){ return Object.assign({}, OFFICE_DEF, store.get('office', {})); }
+function curRates(){ return Object.assign({}, DEFAULTS, store.get('rates', {})); }
+function hol(){ return store.get('hol', []); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function rs(v){ return (v < 0 ? '(-) ' : '') + Math.abs(v).toLocaleString('en-IN'); }
+function dt(s){ var p = (s || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : (s || '____'); }
+function mon(m){ var x = /^(\d{4})-(\d\d)$/.exec(m || ''); return x ? ['January','February','March','April','May','June','July','August','September','October','November','December'][x[2]-1] + ' ' + x[1] : '____'; }
+function today(){ var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0,10); }
+function addDays(s, k){ var x = day(s); return x === null ? '' : new Date(x + k * 864e5).toISOString().slice(0,10); }
+function days(a, b){ var x = day(a), y = day(b); return x === null || y === null ? null : Math.round((y - x) / 864e5); }
+
+/* ---- tabs ---- */
+$$('nav button').forEach(function(b){ b.onclick = function(){
+  $$('nav button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  $$('.tab').forEach(function(t){ t.classList.toggle('on', t.id === 't-' + b.dataset.t); });
+  if (b.dataset.t === 'reg') renderReg();
+}; });
+
+/* ---- form <-> object ---- */
+function readForm(form){ var o = {};
+  Array.prototype.forEach.call(form.elements, function(el){ if (!el.name) return;
+    var v = el.type === 'checkbox' ? el.checked : el.value, p = el.name.split('.'), c = o;
+    for (var i = 0; i < p.length - 1; i++) c = c[p[i]] = c[p[i]] || {}; c[p[p.length - 1]] = v; });
+  return o; }
+function fillForm(form, o){ Array.prototype.forEach.call(form.elements, function(el){ if (!el.name) return;
+    var v = el.name.split('.').reduce(function(a, k){ return a == null ? undefined : a[k]; }, o);
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? (el.defaultValue || '') : v; }); }
+
+/* ---- Proforma rows on the case form ---- */
+var ROWS = [ // [count field, label, para, claim key]
+ [null,'PART A - Drafting'],['d.a1','1. Appeal memo u/s 260A','2.1','A1'],['d.a2','2. Writ petition','2.1','A2'],
+ ['d.a3','3. Counter affidavit / other pleading involving original work','2.1','A3'],['d.a4','4. Rejoinder / written submission / pleading in answer','2.2','A4'],
+ ['d.a5','5. Written opinion (not the Annex I para 7.6 opinion)','2.3','A5'],
+ [null,'PART B - Appearance etc.'],['h.a1','1. Admission stage: first effective hearing','1.1','B1'],['h.a2','   Admission stage: each later effective hearing','1.2',null],
+ ['h.r1','2. First effective hearing after admission / pleadings','1.3','B2'],['h.r2','3. Each later effective hearing','1.4','B3'],['h.ne','   Non-effective hearings','1.4.1',null],
+ ['h.cof','4. Certificate of fitness u/s 261 (applications)','1.5','B4'],['h.cmp','5. Civil miscellaneous application','1.6','B5'],
+ [null,'8. Deduction shown by counsel for late copy application (enter as a plain number)','11.7.1','B8'],
+ [null,'12. Deduction shown by counsel for late copy delivery (plain number)','11.7.2','B12'],
+ ['conf','13. Conferences with AO or above (number)','3','B13'],[null,'14. Clerkage','5','B14'],[null,'15. Out-of-pocket expenses','6','B15'],
+ [null,'16. Appearance at other Court / ITAT / statutory body, incl. out of headquarters (the hearings are entered in rows 1-3 above)','7','B16'],[null,'17. Appearance fee in special circumstances','8','B17']];
+$('#rows').innerHTML = '<tr><th>Proforma row</th><th>Para</th><th>No.</th><th>Claimed Sr</th><th>Claimed Jr</th></tr>' + ROWS.map(function(r){
+  if (r.length === 2) return '<tr class="sub"><td colspan="5">' + r[1] + '</td></tr>';
+  return '<tr><td>' + esc(r[1]) + '</td><td class="ref">' + r[2] + '</td><td>' + (r[0] ? '<input class="n" style="width:55px" type="number" min="0" name="' + r[0] + '">' : '') + '</td>' +
+   (r[3] ? '<td><input class="n" type="number" name="claim.' + r[3] + '.sr"></td><td><input class="n" type="number" name="claim.' + r[3] + '.jr"></td>' : '<td colspan="2" class="ref">in row above</td>') + '</tr>';
+}).join('');
+
+/* ---- case bill screen ---- */
+var fc = $('#fc'), fr = $('#fr'), edit = { case: null, ret: null }, billRates = { case: null, ret: null }, last = {};
+function who(f){ return [f.role !== 'independent' && f.sr ? 'Shri/Smt. ' + f.sr + ', Senior Standing Counsel' : '', f.role !== 'none' && f.jr ? 'Shri/Smt. ' + f.jr + ', Junior Standing Counsel' : ''].filter(Boolean); }
+function compTable(f, r){
+  var jr = f.role !== 'none', sr = f.role !== 'independent', cols = (sr ? 1 : 0) + (jr ? 1 : 0);
+  var hd = function(n){ return (sr ? '<th class="r">' + n + ' Sr</th>' : '') + (jr ? '<th class="r">' + n + ' Jr</th>' : ''); };
+  var c2 = function(o){ return (sr ? '<td class="r">' + rs(o.sr) + '</td>' : '') + (jr ? '<td class="r">' + rs(o.jr) + '</td>' : ''); };
+  var blank = (sr ? '<td></td>' : '') + (jr ? '<td></td>' : '');
+  var h = '<table><tr><th>Item</th><th>Para</th>' + hd('Admissible') + (r.claimsEntered ? hd('Claimed') + hd('Passed') : '') + '</tr>';
+  if (!r.groups.length) h += '<tr><td colspan="9" class="ref">Enter the work done to see the computation.</td></tr>';
+  r.groups.forEach(function(g){
+    var multi = g.lines.length > 1;
+    g.lines.forEach(function(l, i){
+      h += '<tr' + (l.adm.sr < 0 || l.adm.jr < 0 ? ' class="neg"' : '') + '><td>' + esc(l.label) + '</td><td class="ref">' + esc(l.para) + '</td>' + c2(l.adm) +
+        (r.claimsEntered ? (!multi ? c2(g.claim) + c2(g.pass) : blank + blank) : '') + '</tr>';
+    });
+    if (!g.lines.length) h += '<tr><td>Claimed in ' + rowName(g.key) + ' - nothing admissible</td><td></td>' + c2(g.adm) + c2(g.claim) + c2(g.pass) + '</tr>';
+    else if (multi) h += '<tr><td style="padding-left:18px"><i>' + rowName(g.key) + ' total</i></td><td></td>' + c2(g.adm) + (r.claimsEntered ? c2(g.claim) + c2(g.pass) : '') + '</tr>';
+  });
+  h += '<tr class="tot"><td colspan="2">Total</td>' + c2(r.T.adm) + (r.claimsEntered ? c2(r.T.claim) + c2(r.T.pass) : '') + '</tr></table>';
+  var pa = r.claimsEntered ? r.T.pass : r.T.adm;
+  h += '<table style="margin-top:8px">' + (r.claimsEntered ? '<tr><td>Total claimed</td>' + c2(r.T.claim) + '</tr><tr class="neg"><td>Disallowed</td>' + c2(r.T.dis) + '</tr>' : '') +
+    '<tr class="tot"><td>Amount passed for payment' + (r.claimsEntered ? '' : ' (admissible; no claim entered)') + '</td>' + c2(pa) + '</tr>' +
+    '<tr><td>Rupees ' + words(pa.sr + pa.jr) + ' only (Rs. ' + rs(pa.sr + pa.jr) + ')</td>' + (cols > 1 ? '<td colspan="' + cols + '"></td>' : '<td></td>') + '</tr></table>';
+  if (r.notes.length) h += '<ul class="ref">' + r.notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+  return h;
+}
+function renderCase(){
+  var f = readForm(fc), r = calcCase(f, billRates.case || curRates(), hol());
+  $('#outC').innerHTML = '<b>Computation</b> ' + (billRates.case ? '<span class="ref">(saved bill - computed with the rates in force when saved)</span>' : '') + compTable(f, r) + scrutinyFlag(f);
+  $('#saveC').textContent = edit.case ? 'Update in register' : 'Save to register';
+  last.case = { f: f, r: r };
+}
+function scrutinyFlag(f){
+  var lim = curRates().scrDays, n = days(f.received, f.scrDate || today());
+  if (n === null) return '<p class="hint">Enter the date of receipt to watch the 30-day scrutiny limit (Para 12.4).</p>';
+  return '<p>' + (n > lim ? '<span class="flag">' : '<span class="flag ok">') + (f.scrDate ? 'Scrutinised ' : 'Pending ') + n + ' day(s) after receipt; limit ' + lim + ' (Para 12.4)</span></p>';
+}
+fc.addEventListener('input', renderCase); fc.addEventListener('change', renderCase);
+$('#newC').onclick = function(){ edit.case = null; billRates.case = null; fc.reset(); renderCase(); };
+
+/* earlier bills in the same case / batch, from the register */
+$('#fillEarlier').onclick = function(){
+  var f = readForm(fc), key = (f.caseNo || '').trim().toLowerCase(), batch = (f.mainCase || f.caseNo || '').trim().toLowerCase();
+  if (!key) { $('#fillMsg').textContent = ' Enter the case number first.'; return; }
+  var e = { a1: 0, r1: 0, ne: 0, conf: 0, cmp: 0, p9: false, clerk: 0 }, n = 0, skip = 0;
+  store.get('bills', []).forEach(function(b){
+    if (b.kind !== 'case' || b.id === edit.case || !b.used) return;
+    if (b.returned){ skip++; return; }
+    var bk = (b.f.caseNo || '').trim().toLowerCase(), bb = (b.f.mainCase || b.f.caseNo || '').trim().toLowerCase();
+    if (bk === key){ n++; e.a1 += b.used.a1 || 0; e.r1 += b.used.r1 || 0; e.ne += b.used.ne; e.conf += b.used.conf; e.cmp += b.used.cmp; e.p9 = e.p9 || b.used.p9; }
+    if (bb === batch) e.clerk += b.used.clerk;
+  });
+  f.e = e; fillForm(fc, f); renderCase();
+  $('#fillMsg').textContent = ' ' + n + ' earlier bill(s) found for this case' + (skip ? ' (' + skip + ' returned bill(s) not counted)' : '') + '. Only amounts actually passed are counted. Add any bills paid before this register was kept.';
+};
+
+/* ---- retainer screen ---- */
+function renderRet(){
+  var f = readForm(fr), r = calcRet(f, billRates.ret || curRates());
+  $('#outR').innerHTML = '<b>Computation</b><table><tr><td>Monthly rate (' + (f.cat === 'jr' ? 'Junior' : 'Senior') + ', ' + (f.station === 'metro' ? 'Delhi / Mumbai' : 'other stations') + ')</td><td class="ref">Para 4</td><td class="r">' + rs(r.rate) + '</td></tr>' +
+    '<tr><td>Admissible for ' + mon(f.month) + '</td><td class="ref">Para 4</td><td class="r">' + rs(r.adm) + '</td></tr>' +
+    (r.any ? '<tr><td>Claimed</td><td></td><td class="r">' + rs(r.claim) + '</td></tr><tr class="neg"><td>Disallowed</td><td></td><td class="r">' + rs(r.dis) + '</td></tr>' : '') +
+    '<tr class="tot"><td>Amount passed</td><td></td><td class="r">' + rs(r.pass) + '</td></tr></table>' +
+    (r.notes.length ? '<p class="ref">' + esc(r.notes.join(' ')) + '</p>' : '') + scrutinyFlag(f);
+  $('#saveR').textContent = edit.ret ? 'Update in register' : 'Save to register';
+  last.ret = { f: f, r: r };
+}
+fr.addEventListener('input', renderRet); fr.addEventListener('change', renderRet);
+$('#newR').onclick = function(){ edit.ret = null; billRates.ret = null; fr.reset(); renderRet(); };
+
+/* ---- save ---- */
+function save(kind){
+  var L = last[kind], bills = store.get('bills', []), f = L.f, r = L.r;
+  var sum = kind === 'case' ? { who: who(f).map(function(s){ return s.replace(/^Shri\/Smt\. /, '').replace(/, (Senior|Junior) Standing Counsel/, function(m, x){ return ' (' + x[0] + 'SC)'; }); }).join(', '),
+      names: [f.role !== 'independent' ? f.sr : '', f.role !== 'none' ? f.jr : ''].filter(Boolean), what: [f.caseNo, f.title].filter(Boolean).join(' '),
+      claim: r.T.claim.sr + r.T.claim.jr, pass: (r.claimsEntered ? r.T.pass.sr + r.T.pass.jr : r.T.adm.sr + r.T.adm.jr), dis: r.T.dis.sr + r.T.dis.jr }
+    : { who: f.name + ' (' + (f.cat === 'jr' ? 'JSC' : 'SSC') + ')', names: [f.name], what: 'Retainer ' + mon(f.month), claim: r.claim, pass: r.pass, dis: r.dis };
+  var rec = { kind: kind, f: f, rates: billRates[kind] || curRates(), used: r.used, sum: sum };
+  if (edit[kind]) bills = bills.map(function(b){ return b.id === edit[kind] ? Object.assign(b, rec) : b; });
+  else { edit[kind] = 'B' + Date.now(); bills.push(Object.assign({ id: edit[kind], passedOn: '', paidOn: '', payRef: '' }, rec)); }
+  billRates[kind] = rec.rates; store.set('bills', bills); kind === 'case' ? renderCase() : renderRet(); toast('Saved');
+}
+$('#saveC').onclick = function(){ save('case'); }; $('#saveR').onclick = function(){ save('ret'); };
+function toast(t){ var d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;bottom:18px;right:18px;background:#2f6b3a;color:#fff;padding:7px 15px;border-radius:5px;z-index:99'; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1400); }
+
+/* ---- approval papers ---- */
+function head(){ return '<div class="lh">' + office().lh.split('\n').map(esc).join('<br>') + '</div>'; }
+function cnoLine(f){ return '<table style="width:100%"><tr><td style="border:0">सी.सं. C.No. ' + esc(f.cno || '__________') + '</td><td style="border:0;text-align:right">दिनांक Dated: ' + dt(f.scrDate || today()) + '</td></tr></table>'; }
+function chain(){ var c = office().chain.split('\n').filter(Boolean);
+  return '<table class="chain" style="width:100%">' + c.map(function(x, i){ return '<tr><td>' + (i === 0 ? 'Submitted for kind perusal and approval.' : (i === c.length - 1 ? 'Approved / Sanctioned.' : 'Submitted / Recommended.')) + '</td><td style="text-align:right">(' + esc(x) + ')<br>Date:</td></tr>'; }).join('') + '</table>'; }
+function sig(){ var o = office(); return '<div class="sig">' + (o.sigName ? esc(o.sigName) + ',<br>' : '<br>') + o.sigDesig.split('\n').map(esc).join('<br>') + '</div>'; }
+function delayPara(f, n){
+  var lim = curRates().scrDays, k = days(f.received, f.scrDate || today());
+  if (k === null) return '';
+  return '<p>' + n + '. The bill was received on ' + dt(f.received) + ' and is scrutinised on ' + dt(f.scrDate || today()) + ', i.e. ' + k + ' day(s) after receipt, ' +
+    (k > lim ? '<b>beyond the ' + lim + '-day limit in Para 12.4 by ' + (k - lim) + ' day(s)</b>. Reason for delay: ______________________.' : 'within the ' + lim + '-day limit in Para 12.4.') + '</p>';
+}
+function reasons(r){ // one entry per Proforma row with a disallowance
+  var out = [];
+  r.groups.forEach(function(g){ if (!(g.dis.sr || g.dis.jr)) return;
+    var why = [], p = { sr: 0, jr: 0 }, paras = [];
+    g.lines.forEach(function(l){
+      if (l.adm.sr < 0 || l.adm.jr < 0) why.push(l.label + (l.para ? ' (' + l.para + ')' : ''));
+      else { p.sr += l.adm.sr; p.jr += l.adm.jr; if (paras.indexOf(l.para) < 0) paras.push(l.para); }
+    });
+    var lim = ({ H: /Para 1\.[134]|Para 9/, B16: /Para 1\.[134]|Para 7/, B5: /Para 1\.6/, B13: /Para 3\b/, B14: /Para 5/ }[g.key]);
+    var hit = lim ? r.notes.filter(function(n){ return lim.test(n) && !/not claimed|Row 16 is claimed/.test(n); }) : [];
+    if (!g.lines.length) why.push('nothing admissible under the Schedule of fees on the facts of the bill' + (hit.length ? ': ' + hit.join(' ') : ''));
+    else if (g.claim.sr > p.sr || g.claim.jr > p.jr) why.push('claim is more than the amount admissible under ' + paras.join(', '));
+    out.push({ row: rowName(g.key), g: g, why: why.join('; ') });
+  });
+  return out;
+}
+function casePapers(f, r){
+  var parties = who(f), pa = r.claimsEntered ? r.T.pass : r.T.adm, tot = pa.sr + pa.jr, cl = r.T.claim.sr + r.T.claim.jr, rsn = reasons(r);
+  var subj = 'Professional fee bill' + (parties.length > 1 ? ' (combined)' : '') + ' of ' + (parties.join(' and ') || '__________') + ' in ' + esc(f.caseNo || '__________') + (f.title ? ' (' + esc(f.title) + ')' : '') + (f.ay ? ', A.Y. ' + esc(f.ay) : '');
+  var p = '<div class="page">' + head() + '<h3 style="text-align:center;margin:4px">गणना पत्रक COMPUTATION SHEET</h3><p style="text-align:center">' + subj + '<br>CIT charge: ' + esc(f.charge || '____') + ' | Forum: ' + esc(f.forum) +
+    ' | Nature: ' + ({ main: 'main / independent case', connected: 'connected case (main case ' + esc(f.mainCase || '____') + ')', covered: 'covered case' }[f.nature]) + (f.uncontested ? ', uncontested' : '') +
+    '<br>As per Annexure II (Schedule of fees) to CBDT Instruction No. 7/2016 dated 07.09.2016</p>' + compTable(f, r) +
+    '<p>Prepared by: ____________ &nbsp;&nbsp; Checked by: ____________</p></div>';
+  // Order sheet
+  var n = 1, o = '<div class="page">' + head() + '<h3 style="text-align:center;margin:4px">आदेश पत्रक ORDER SHEET</h3>' + cnoLine(f) + '<p><b>Sub: ' + subj + ' – scrutiny and passing – reg.</b></p>';
+  o += '<p>' + (n++) + '. ' + (parties.length > 1 ? 'A combined bill (Para 12.3)' : 'A bill') + ' dated ' + dt(f.billDate) + ' in Proforma \'X\' has been received on ' + dt(f.received) + ' from ' + (parties.join(' and ') || '____') + ', for professional fees in ' + esc(f.caseNo || '____') + (f.title ? ' – ' + esc(f.title) : '') + ', CIT charge ' + esc(f.charge || '____') + '.</p>';
+  o += '<p>' + (n++) + '. The bill has been scrutinised with reference to the Schedule of fees and allowances in Annexure II to CBDT Instruction No. 7/2016 (F.No.279/Misc./M-75/2011-ITJ (Part-II)) dated 07.09.2016. The computation sheet is placed below. In brief:</p>';
+  o += '<table style="width:100%"><tr><th></th><th>Senior</th><th>Junior</th><th>Total</th></tr>' + (r.claimsEntered ? '<tr><td>Amount claimed</td><td>' + rs(r.T.claim.sr) + '</td><td>' + rs(r.T.claim.jr) + '</td><td>' + rs(cl) + '</td></tr><tr><td>Disallowed / deducted</td><td>' + rs(r.T.dis.sr) + '</td><td>' + rs(r.T.dis.jr) + '</td><td>' + rs(r.T.dis.sr + r.T.dis.jr) + '</td></tr>' : '') +
+    '<tr><td><b>Amount proposed to be passed</b></td><td>' + rs(pa.sr) + '</td><td>' + rs(pa.jr) + '</td><td><b>' + rs(tot) + '</b></td></tr></table>';
+  if (rsn.length){ o += '<p>' + (n++) + '. The amounts not admitted are:</p><table style="width:100%"><tr><th>Proforma row</th><th>Reason</th><th>Sr</th><th>Jr</th></tr>' +
+    rsn.map(function(x){ return '<tr><td>' + x.row + '</td><td>' + esc(x.why) + '</td><td>' + rs(x.g.dis.sr) + '</td><td>' + rs(x.g.dis.jr) + '</td></tr>'; }).join('') + '</table>'; }
+  var cc = r.notes.filter(function(x){ return /certified copy|Certified copy|11\.7/.test(x); });
+  if (cc.length) o += '<p>' + (n++) + '. Certified copy of judgment (Para 11.7): ' + esc(cc.join(' ')) + '</p>';
+  o += delayPara(f, n++);
+  if (f.remarks) o += '<p>' + (n++) + '. ' + esc(f.remarks) + '</p>';
+  if (r.T.dis.sr + r.T.dis.jr > 0) o += '<p>' + (n++) + '. Under Para 12.4 of Annexure II, the deficiency / excess claim is to be communicated to the counsel within a week of scrutiny, i.e. on or before ' + dt(addDays(f.scrDate || today(), 7)) + '. A draft letter is placed below for approval.</p>';
+  o += '<p>' + (n++) + '. It is proposed to pass the bill for <b>Rs. ' + rs(tot) + ' (Rupees ' + words(tot) + ' only)</b>' + (pa.jr && pa.sr ? ' – Senior Rs. ' + rs(pa.sr) + ' and Junior Rs. ' + rs(pa.jr) : '') + ', for payment.</p>' + chain() + '</div>';
+  // Letter
+  var l = '';
+  if (r.T.dis.sr + r.T.dis.jr > 0){
+    l = '<div class="page">' + head() + cnoLine(f) + '<p>To<br>' + (parties.map(esc).join(',<br>') || '__________') + ',<br>Chennai.</p><p>महोदय Sir / महोदया Madam,</p><p style="padding-left:30px"><b>Sub: ' + subj + ' – deductions made in the bill – intimation – reg.</b><br>Ref: Your bill dated ' + dt(f.billDate) + ' received in this office on ' + dt(f.received) + '.</p><p style="text-align:center">******</p>' +
+      '<p>Please refer to the above.</p><p>2. Your bill has been scrutinised as per the Schedule of fees in Annexure II to CBDT Instruction No. 7/2016 dated 07.09.2016. Against Rs. ' + rs(cl) + ' claimed, Rs. ' + rs(tot) + ' (Rupees ' + words(tot) + ' only) has been found admissible. The amounts not admitted are:</p>' +
+      '<table style="width:100%"><tr><th>Proforma row</th><th>Reason</th><th>Senior (Rs.)</th><th>Junior (Rs.)</th></tr>' + rsn.map(function(x){ return '<tr><td>' + x.row + '</td><td>' + esc(x.why) + '</td><td>' + rs(x.g.dis.sr) + '</td><td>' + rs(x.g.dis.jr) + '</td></tr>'; }).join('') +
+      '<tr><td colspan="2"><b>Total</b></td><td><b>' + rs(r.T.dis.sr) + '</b></td><td><b>' + rs(r.T.dis.jr) + '</b></td></tr></table>' +
+      '<p>3. This is intimated in terms of Para 12.4 of Annexure II. The amount passed will be released in due course.</p>' + sig() + '</div>';
+  }
+  return p + o + l;
+}
+function retPapers(f, r){
+  var nm = 'Shri/Smt. ' + (f.name || '__________') + ', ' + (f.cat === 'jr' ? 'Junior' : 'Senior') + ' Standing Counsel', subj = 'Retainer fee bill of ' + esc(nm) + ' for the month of ' + mon(f.month);
+  var n = 1, o = '<div class="page">' + head() + '<h3 style="text-align:center;margin:4px">आदेश पत्रक ORDER SHEET</h3>' + cnoLine(f) + '<p><b>Sub: ' + subj + ' – scrutiny and passing – reg.</b></p>' +
+    '<p>' + (n++) + '. A bill dated ' + dt(f.billDate) + ' claiming retainer fee of Rs. ' + rs(r.claim) + ' for ' + mon(f.month) + ' has been received on ' + dt(f.received) + ' from ' + esc(nm) + ' (Para 12.2 of Annexure II).</p>' +
+    '<p>' + (n++) + '. Under Para 4 of Annexure II to CBDT Instruction No. 7/2016 dated 07.09.2016, the retainer for a ' + (f.cat === 'jr' ? 'Junior' : 'Senior') + ' Standing Counsel at ' + (f.station === 'metro' ? 'Delhi / Mumbai' : 'other stations (Chennai)') + ' is Rs. ' + rs(r.rate) + ' per month. ' + esc(r.notes.join(' ')) + ' Admissible: Rs. ' + rs(r.adm) + '. No separate establishment or telephone charges are payable.' + (r.dis > 0 ? ' The excess claim of Rs. ' + rs(r.dis) + ' is not admissible.' : '') + '</p>' +
+    delayPara(f, n++) + (f.remarks ? '<p>' + (n++) + '. ' + esc(f.remarks) + '</p>' : '') +
+    '<p>' + (n++) + '. It is proposed to pass the bill for <b>Rs. ' + rs(r.pass) + ' (Rupees ' + words(r.pass) + ' only)</b> for payment.</p>' + chain() + '</div>';
+  if (r.dis > 0) o += '<div class="page">' + head() + cnoLine(f) + '<p>To<br>' + esc(nm) + ',<br>Chennai.</p><p>महोदय Sir / महोदया Madam,</p><p style="padding-left:30px"><b>Sub: ' + subj + ' – deduction – intimation – reg.</b><br>Ref: Your bill dated ' + dt(f.billDate) + '.</p><p style="text-align:center">******</p><p>Please refer to the above.</p>' +
+    '<p>2. Against Rs. ' + rs(r.claim) + ' claimed, Rs. ' + rs(r.pass) + ' is admissible as retainer for ' + mon(f.month) + ' under Para 4 of Annexure II to CBDT Instruction No. 7/2016 (Rs. ' + rs(r.rate) + ' per month' + (r.notes.length ? '; ' + esc(r.notes.join(' ')) : '') + '). The excess of Rs. ' + rs(r.dis) + ' is not admitted.</p><p>3. This is intimated in terms of Para 12.4 of Annexure II.</p>' + sig() + '</div>';
+  return o;
+}
+function showPaper(html){ $('#paper').innerHTML = html; $('#paperBox').classList.add('on'); }
+$('#closePaper').onclick = function(){ $('#paperBox').classList.remove('on'); };
+$('#papersC').onclick = function(){ renderCase(); showPaper(casePapers(last.case.f, last.case.r)); };
+$('#papersR').onclick = function(){ renderRet(); showPaper(retPapers(last.ret.f, last.ret.r)); };
+
+/* ---- register ---- */
+function status(b){ return b.returned ? 'Returned (not counted in per-case limits)' : b.paidOn ? 'Paid' : b.passedOn ? 'Passed' : b.f.scrDate ? 'Scrutinised' : 'Received'; }
+/* Para 12.4: deficiency / excess claim to be communicated within a week of scrutiny. */
+function letterFlag(b){
+  if (!(b.sum.dis > 0) || !b.f.scrDate) return '';
+  var due = addDays(b.f.scrDate, 7), late = (b.letterOn || today()) > due;
+  return b.letterOn ? (late ? '<span class="flag">sent late (due ' + dt(due) + ')</span>' : '') : '<span class="flag' + (late ? '' : ' warn') + '">deduction letter due ' + dt(due) + '</span>';
+}
+function regFlag(b){
+  var lim = curRates().scrDays, n = days(b.f.received, b.f.scrDate || today());
+  if (n === null) return '<span class="flag warn">no receipt date</span>';
+  if (!b.f.scrDate) return n > lim ? '<span class="flag">OVERDUE: ' + n + ' days</span>' : '<span class="flag ' + (n > lim - 7 ? 'warn' : 'ok') + '">day ' + n + ' of ' + lim + '</span>';
+  return n > lim ? '<span class="flag">scrutinised late (' + n + ' days)</span>' : '';
+}
+function regRows(){ var w = $('#regWho').value;
+  return store.get('bills', []).filter(function(b){ return !w || (b.sum.names || []).indexOf(w) >= 0; }).sort(function(a, b){ return (a.f.received || '') < (b.f.received || '') ? -1 : 1; }); }
+function regTable(rows, live){
+  var t = { claim: 0, pass: 0, paid: 0 };
+  var h = '<table><tr><th>Sl</th><th>Received</th><th>Counsel</th><th>Case / month</th><th>C.No.</th><th class="r">Claimed</th><th class="r">Passed</th><th>Scrutiny</th><th>Deduction letter sent (Para 12.4)</th><th>Passed on</th><th>Paid on</th><th>Payment ref.</th><th>Status</th>' + (live ? '<th></th>' : '') + '</tr>';
+  rows.forEach(function(b, i){
+    t.claim += b.sum.claim; t.pass += b.sum.pass; if (b.paidOn) t.paid += b.sum.pass;
+    var inp = function(k, type){ return live ? '<input type="' + type + '" data-id="' + b.id + '" data-k="' + k + '" value="' + esc(b[k]) + '">' : esc(type === 'date' ? (b[k] ? dt(b[k]) : '') : b[k]); };
+    h += '<tr><td>' + (i + 1) + '</td><td>' + dt(b.f.received) + '</td><td>' + esc(b.sum.who) + '</td><td>' + esc(b.sum.what) + '</td><td>' + esc(b.f.cno) + '</td><td class="r">' + rs(b.sum.claim) + '</td><td class="r">' + rs(b.sum.pass) + '</td><td>' +
+      (b.f.scrDate ? dt(b.f.scrDate) + ' ' : '') + regFlag(b) + '</td><td>' + (b.sum.dis > 0 ? inp('letterOn', 'date') + ' ' : '') + letterFlag(b) + '</td><td>' + inp('passedOn', 'date') + '</td><td>' + inp('paidOn', 'date') + '</td><td>' + inp('payRef', 'text') + '</td><td>' + status(b) + '</td>' +
+      (live ? '<td><label style="white-space:nowrap"><input type="checkbox" data-id="' + b.id + '" data-k="returned"' + (b.returned ? ' checked' : '') + '> Returned</label><button class="btn alt" data-open="' + b.id + '">Open</button><button class="btn alt" data-del="' + b.id + '">Delete</button></td>' : '') + '</tr>';
+  });
+  return h + '<tr class="tot"><td colspan="5">Total (' + rows.length + ' bills; paid Rs. ' + rs(t.paid) + ')</td><td class="r">' + rs(t.claim) + '</td><td class="r">' + rs(t.pass) + '</td><td colspan="' + (live ? 7 : 6) + '"></td></tr></table>';
+}
+function renderReg(){
+  var sel = $('#regWho'), cur = sel.value, names = {};
+  store.get('bills', []).forEach(function(b){ (b.sum.names || []).forEach(function(n){ names[n] = 1; }); });
+  sel.innerHTML = '<option value="">All counsels</option>' + Object.keys(names).sort().map(function(n){ return '<option' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+  var rows = regRows(), box = $('#regList');
+  box.innerHTML = rows.length ? regTable(rows, true) : '<p class="hint">No bills saved yet.</p>';
+  box.querySelectorAll('input[data-id]').forEach(function(i){ i.onchange = function(){
+    var all = store.get('bills', []); all.forEach(function(b){ if (b.id === i.dataset.id) b[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value; }); store.set('bills', all); renderReg(); }; });
+  box.querySelectorAll('[data-open]').forEach(function(btn){ btn.onclick = function(){
+    var b = store.get('bills', []).filter(function(x){ return x.id === btn.dataset.open; })[0], k = b.kind;
+    edit[k] = b.id; billRates[k] = b.rates; fillForm(k === 'case' ? fc : fr, b.f);
+    $('nav button[data-t="' + (k === 'case' ? 'case' : 'ret') + '"]').click(); k === 'case' ? renderCase() : renderRet(); }; });
+  box.querySelectorAll('[data-del]').forEach(function(btn){ btn.onclick = function(){
+    if (!confirm('Delete this bill from the register?')) return;
+    store.set('bills', store.get('bills', []).filter(function(x){ return x.id !== btn.dataset.del; }));
+    ['case', 'ret'].forEach(function(k){ if (edit[k] === btn.dataset.del) { edit[k] = null; billRates[k] = null; } }); renderReg(); }; });
+}
+$('#regWho').onchange = renderReg;
+$('#regPrint').onclick = function(){ showPaper('<div class="page" style="width:290mm">' + head() + '<h3 style="text-align:center">Register of Standing Counsel fee bills' + ($('#regWho').value ? ' – ' + esc($('#regWho').value) : '') + ' (as on ' + dt(today()) + ')</h3>' + regTable(regRows(), false) + '</div>'); };
+$('#backup').onclick = function(){
+  var a = document.createElement('a'), data = { bills: store.get('bills', []), rates: store.get('rates', {}), hol: hol(), office: store.get('office', {}), saved: new Date().toISOString() };
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })); a.download = 'counsel-fee-backup-' + today() + '.json'; a.click(); };
+$('#restore').onchange = function(e){ var file = e.target.files[0]; if (!file) return;
+  file.text().then(function(t){ var d = JSON.parse(t); if (!d.bills) return alert('Not a backup file.');
+    if (!confirm('Replace the ' + store.get('bills', []).length + ' bills in this browser with the ' + d.bills.length + ' bills in the backup?')) return;
+    store.set('bills', d.bills); store.set('rates', d.rates || {}); store.set('hol', d.hol || []); store.set('office', d.office || {}); loadSet(); renderReg(); toast('Restored'); }); };
+
+/* ---- settings ---- */
+function loadSet(){
+  var R = curRates();
+  $('#rateTbl').innerHTML = '<tr><th>Para</th><th>Item</th><th>Value</th></tr>' + RULES.map(function(r){
+    var ch = Math.abs(R[r[0]] - r[1]) > 1e-9;
+    return '<tr><td class="ref">' + r[3] + '</td><td>' + esc(r[2]) + (ch ? ' <span class="flag warn">changed from ' + +r[1].toFixed(4) + '</span>' : '') + '</td><td><input class="n" type="number" step="any" data-rate="' + r[0] + '" value="' + +R[r[0]].toFixed(6) + '"></td></tr>';
+  }).join('');
+  $('#hol').value = hol().join('\n'); var o = office(); $('#lh').value = o.lh; $('#chain').value = o.chain; $('#sigName').value = o.sigName; $('#sigDesig').value = o.sigDesig;
+}
+$('#saveSet').onclick = function(){
+  var c = {}; $$('[data-rate]').forEach(function(i){ var k = i.dataset.rate, v = Number(i.value);
+    // a fraction typed as 0.3333 is read as 1/3 exactly
+    [1/3, 1/6, 2/3].forEach(function(fr){ if (Math.abs(v - fr) < 0.0005) v = fr; });
+    if (i.value !== '' && Math.abs(v - DEFAULTS[k]) > 1e-9) c[k] = v; });
+  store.set('rates', c); store.set('hol', $('#hol').value.split(/\s+/).filter(function(s){ return /^\d{4}-\d\d-\d\d$/.test(s); }));
+  store.set('office', { lh: $('#lh').value, chain: $('#chain').value, sigName: $('#sigName').value, sigDesig: $('#sigDesig').value });
+  loadSet(); renderCase(); renderRet(); toast('Saved'); };
+$('#resetSet').onclick = function(){ if (confirm('Restore all fee rules to Instruction 7/2016?')) { store.set('rates', {}); loadSet(); renderCase(); renderRet(); } };
+
+loadSet(); renderCase(); renderRet();
+})();
+</script>
+</body>
+</html>
